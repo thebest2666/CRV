@@ -256,39 +256,57 @@ a {
     }
 }
 
-/* Мобильные телефоны */
-@media (max-width: 680px) {
-    .header-top {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
+/* Исправление мобильной версии (экраны до 900px) */
+@media (max-width: 900px) {
+    html, body {
+        overflow-x: hidden !important;
+        width: 100% !important;
     }
 
-    .logo img {
-        height: 80px;
+    .mobile-nav-bar {
+        padding: 15px !important;
     }
 
-    .contacts {
-        align-items: center;
+    /* Ставим меню, поиск и кнопки входа друг под другом */
+    .mobile-nav-inner {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 14px !important;
     }
 
-    .work-hours {
-        width: 100%;
-        max-width: 320px;
-        text-align: center;
+    /* Меню в 2 аккуратные колонки */
+    .mobile-menu {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+        width: 100% !important;
+        text-align: center !important;
     }
 
-    .menu-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        width: 100%;
+    .mobile-menu a {
+        font-size: 15px !important;
+        padding: 8px !important;
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border-radius: 6px !important;
     }
 
-    .menu-link,
-    .auth-btn {
-        display: block;
-        text-align: center;
-        font-size: 15px;
-        padding: 10px;
+    /* Поиск на всю ширину экрана без боковых отступов */
+    .mobile-search {
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* Кнопки входа/регистрации по центру на всю ширину */
+    .mobile-auth {
+        justify-content: center !important;
+        width: 100% !important;
+        flex-wrap: wrap !important;
+    }
+
+    .mobile-auth a,
+    .mobile-auth button {
+        flex: 1 !important;
+        text-align: center !important;
     }
 }

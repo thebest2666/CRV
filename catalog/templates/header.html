@@ -1,12 +1,10 @@
 {% load static %}
-<!-- УЛЬТРА-НАДЕЖНЫЙ СТИЛЬ: Управление текстовым крестиком в обход блокировок CSS кнопок -->
 <style>
-    /* Если в инпуте отображается плейсхолдер (поле пустое) — скрываем текстовый крестик */
+
     #headerSearchInput:placeholder-shown ~ #clearSearchTextBtn {
         display: none !important;
     }
 
-    /* Как только закупщик вводит хотя бы один символ — CSS мгновенно выводит текстовый крестик */
     #headerSearchInput:not(:placeholder-shown) ~ #clearSearchTextBtn {
         display: inline-block !important;
     }
@@ -64,74 +62,131 @@
             <div>Сб-Вс: <span class="weekend">Выходной</span></div>
         </div>
     </div>
-    <!-- Нижная часть хедера (Навигация и Интерактивный поиск) -->
-    <div style="background-color: #2d3748; padding: 16px 40px; box-sizing: border-box; width: 100%;">
-        <!-- НАСТРОЕНО: Однострочный флекс-режим с увеличенными шрифтами -->
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 15px; width: 100%; box-sizing: border-box;">
+        <!-- Нижняя часть хедера (Навигация и Интерактивный поиск) -->
+    <!-- Нижняя часть хедера (Навигация и Интерактивный поиск) -->
+    <style>
+        .header-bottom {
+            background-color: #2d3748;
+            padding: 16px 40px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .header-bottom-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .header-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: color 0.15s ease;
+        }
+        .header-nav a:hover {
+            color: #e60000;
+        }
+        .header-search {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 20px;
+            box-sizing: border-box;
+        }
+        .header-auth {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
 
-            <!-- Основное меню (НАСТРОЕНО: Размер шрифта увеличен до 16px) -->
-            <div style="display: flex; gap: 24px; align-items: center; flex-shrink: 0;">
-                <a href="/"
-                   style="color: #ffffff; text-decoration: none; font-weight: 700; font-size: 18px; transition: color 0.15s ease;"
-                   onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#ffffff'">Главная</a>
+        /* ТОЛЬКО ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ (экраны меньше 1024px) */
+        @media (max-width: 1024px) {
+            .header-bottom {
+                padding: 15px;
+            }
+            .header-bottom-inner {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+            }
+            .header-nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                text-align: center;
+            }
+            .header-nav a {
+                font-size: 15px;
+                padding: 8px;
+                background: rgba(255, 255, 255, 0.08);
+                border-radius: 6px;
+            }
+            .header-search {
+                margin: 0;
+                max-width: 100%;
+            }
+            .header-auth {
+                justify-content: center;
+                flex-wrap: wrap;
+                white-space: normal;
+                width: 100%;
+                gap: 8px;
+            }
+            .header-auth > span {
+                width: 100%;
+                text-align: center;
+                margin-bottom: 4px;
+            }
+        }
+    </style>
 
-                <a href="{% url 'catalog:catalog' %}"
-                   style="color: #ffffff; text-decoration: none; font-weight: 700; font-size: 18px; transition: color 0.15s ease;"
-                   onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#ffffff'">Каталог</a>
+    <div class="header-bottom">
+        <div class="header-bottom-inner">
 
-                <a href="/info/"
-                   style="color: #ffffff; text-decoration: none; font-weight: 700; font-size: 18px; transition: color 0.15s ease;"
-                   onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#ffffff'">О нас</a>
-
-                <a href="/contacts/"
-                   style="color: #ffffff; text-decoration: none; font-weight: 700; font-size: 18px; transition: color 0.15s ease;"
-                   onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#ffffff'">Контакты</a>
+            <!-- Основное меню -->
+            <div class="header-nav">
+                <a href="/">Главная</a>
+                <a href="{% url 'catalog:catalog' %}">Каталог</a>
+                <a href="/info/">О нас</a>
+                <a href="/contacts/">Контакты</a>
             </div>
 
-            <!-- Ультра-компактный блок поиска (НАСТРОЕНО: Текст увеличен до 15px) -->
-            <form action="{% url 'catalog:catalog' %}" method="GET"
-                  style="display: flex !important; align-items: center !important; width: 100% !important; max-width: 480px !important; margin: 0 30px !important; box-sizing: border-box !important;">
-
-                <!-- Относительный контейнер, фиксирующий положение элементов внутри инпута -->
-                <div style="position: relative !important; flex: 1 !important; display: flex !important; align-items: center !important; box-sizing: border-box !important; width: 100% !important;">
-
+            <!-- Блок поиска -->
+            <form class="header-search" action="{% url 'catalog:catalog' %}" method="GET">
+                <div style="position: relative; flex: 1; display: flex; align-items: center; width: 100%;">
                     <input type="text" id="headerSearchInput" name="search" value="{{ search_query|default:'' }}"
                            placeholder="Поиск оборудования..."
-                           style="width: 100% !important; padding: 10px 40px 10px 16px !important; border: 1px solid #cbd5e1 !important; border-radius: 6px 0 0 6px !important; font-size: 14px !important; outline: none !important; box-sizing: border-box !important; height: 40px !important; transition: all 0.15s ease !important; color: #2d3748 !important; background-color: #ffffff !important;"
-                           onfocus="this.style.borderColor='#0070f3'; this.style.boxShadow='0 0 0 2px rgba(0,112,243,0.15)';"
-                           onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';">
-
-                    <!-- ТЕКСТОВЫЙ КРЕСТИК ОЧИСТКИ: Выводится как обычный текст в обход любых блокировок CSS кнопок -->
+                           style="width: 100%; padding: 10px 40px 10px 16px; border: 1px solid #cbd5e1; border-radius: 6px 0 0 6px; font-size: 14px; outline: none; box-sizing: border-box; height: 40px; color: #2d3748; background-color: #ffffff;">
                     <span id="clearSearchTextBtn" onclick="clearSearchField()"
-                          style="position: absolute !important; right: 14px !important; top: 50% !important; transform: translateY(-50%) !important; font-size: 26px !important; color: #94a3b8 !important; cursor: pointer !important; line-height: 1 !important; z-index: 100 !important; font-family: -apple-system, BlinkMacSystemFont, sans-serif !important; font-weight: bold !important; user-select: none !important;-webkit-user-select: none !important;"
-                          title="Очистить строку"
-                          onmouseover="this.style.color='#ef4444';"
-                          onmouseout="this.style.color='#94a3b8';">
-            &times;
-        </span>
+                          style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 26px; color: #94a3b8; cursor: pointer; line-height: 1; z-index: 100; font-weight: bold; user-select: none;">&times;</span>
                 </div>
-
                 <button type="submit"
-                        style="background-color: #0070f3 !important; color: #ffffff !important; border: none !important; padding: 0 24px !important; border-radius: 0 6px 6px 0 !important; font-size: 14px !important; font-weight: 700 !important; cursor: pointer !important; height: 40px !important; transition: all 0.15s ease !important; outline: none !important;"
-                        onmouseover="this.style.backgroundColor='#0051a8'; this.style.boxShadow='0 4px 12px rgba(0,112,243,0.2)';"
-                        onmouseout="this.style.backgroundColor='#0070f3'; this.style.boxShadow='none';">
+                        style="background-color: #0070f3; color: #ffffff; border: none; padding: 0 24px; border-radius: 0 6px 6px 0; font-size: 14px; font-weight: 700; cursor: pointer; height: 40px; flex-shrink: 0;">
                     Найти
                 </button>
             </form>
 
-
-            <!-- ========================================================================= -->
-<!-- БЛОК 3: ИСПРАВЛЕННАЯ ПАНЕЛЬ ЛИЧНОГО КАБИНЕТА И СКРИПТЫ ХЕДЕРА             -->
-<!-- ========================================================================= -->
-
-            <!-- Панель личного кабинета (НАСТРОЕНО: Шрифты кнопок увеличены до 15px) -->
-            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: nowrap; white-space: nowrap; flex-shrink: 0; box-sizing: border-box;">
+            <!-- Панель личного кабинета (сохранены все ваши кнопки и проверки прав) -->
+            <div class="header-auth">
                 {% if request.user.is_authenticated %}
                 <span style="color: #ffffff; font-family: sans-serif; font-size: 16px; font-weight: 500; display: inline-block;">
                     Вы вошли как: <strong style="color: #ff4d4d; font-weight: 700;">{% if request.user.first_name or request.user.last_name %}{{ request.user.first_name }} {{ request.user.last_name }}{% else %}{{ request.user.email }}{% endif %}</strong>
                 </span>
 
-                <!-- КНОПКА 1: Список всех пользователей (Для суперадминистраторов) -->
                 {% if request.user.is_superuser %}
                 <a href="{% url 'users:user_list' %}"
                    style="background-color: #4a5568; color: #ffffff; border: 1px solid #718096; padding: 8px 14px; border-radius: 5px; text-decoration: none; font-weight: 600; font-family: sans-serif; font-size: 15px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 5px;"
@@ -139,9 +194,8 @@
                    onmouseout="this.style.backgroundColor='#4a5568';">
                     👥 Пользователи
                 </a>
-                {% endif %} <!-- ИСПРАВЛЕНО: Теперь условие суперадмина закрывается вовремя и не блокирует обычных пользователей -->
+                {% endif %}
 
-                <!-- КНОПКА 2: Редактировать профиль -->
                 <a href="{% url 'users:profile' %}"
                    style="background-color: #ffffff; color: #2d3748; border: 1px solid #cbd5e0; padding: 8px 14px; border-radius: 5px; text-decoration: none; font-weight: 600; font-family: sans-serif; font-size: 15px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 5px;"
                    onmouseover="this.style.backgroundColor='#edf2f7'; this.style.color='#000000';"
@@ -149,7 +203,6 @@
                     ✏️ Профиль
                 </a>
 
-                <!-- Кнопка Выйти -->
                 <a href="{% url 'users:logout' %}"
                    style="background-color: #e60000; color: #ffffff; border: none; padding: 8px 16px; border-radius: 5px; text-decoration: none; font-weight: 600; font-family: sans-serif; font-size: 15px; transition: background-color 0.2s;"
                    onmouseover="this.style.backgroundColor='#b30000';"
@@ -162,19 +215,18 @@
                 <a href="{% url 'users:register' %}"
                    style="color: white; text-decoration: none; font-size: 15px; font-weight: 600; background-color: #e60000; padding: 8px 16px; border-radius: 5px;">Регистрация</a>
                 {% endif %}
-            </div> <!-- Закрытие панели личного кабинета -->
-        </div> <!-- Закрытие флекс-ряда элементов навигации -->
-    </div> <!-- Закрытие синего пояса навигации -->
+            </div>
+
+        </div>
+    </div>
 
     <script type="text/javascript">
-        /* Функция очистки текстового инпута поиска */
         function clearSearchField() {
             const searchInput = document.getElementById('headerSearchInput');
             if (searchInput) {
                 searchInput.value = '';
-                // Генерируем событие input, чтобы CSS Блока 1 мгновенно понял, что поле очистилось, и скрыл крестик
                 searchInput.dispatchEvent(new Event('input'));
-                searchInput.focus(); // Автоматически возвращаем фокус курсора закупщику
+                searchInput.focus();
             }
         }
     </script>

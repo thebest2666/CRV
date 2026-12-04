@@ -236,26 +236,6 @@ a {
 
 /* --- АДАПТИВНОСТЬ (МЕДИА-ЗАПРОСЫ) --- */
 
-/* Планшеты и небольшие экраны */
-@media (max-width: 992px) {
-    .nav-container {
-        flex-direction: column;
-        gap: 15px;
-        padding: 15px 20px;
-    }
-
-    .menu-list,
-    .auth-buttons {
-        justify-content: center;
-        width: 100%;
-    }
-
-    .search-form {
-        max-width: 100%;
-        order: 3; /* Смещает поиск вниз под меню */
-    }
-}
-
 /* Исправление мобильной версии (экраны до 900px) */
 @media (max-width: 900px) {
     html, body {
